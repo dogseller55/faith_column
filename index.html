@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3,000원짜리 밥상 앞에서</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background-color: #FAF8F2;
+    color: #1E1810;
+    font-family: 'Noto Serif KR', Georgia, serif;
+    font-size: 17px;
+    line-height: 2.0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 60px 32px 100px;
+  }
+
+  /* ── Header ── */
+  .header {
+    border-top: 3px solid #8B6914;
+    padding-top: 36px;
+    margin-bottom: 48px;
+  }
+
+  .header-label {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    color: #8B6914;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 34px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #1E1810;
+    margin-bottom: 16px;
+    word-break: keep-all;
+  }
+
+  .subtitle {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    color: #7A6A50;
+    border-top: 1px solid #D9CEB4;
+    padding-top: 14px;
+    margin-top: 14px;
+  }
+
+  /* ── Body Text ── */
+  p {
+    margin-bottom: 1.6em;
+    word-break: keep-all;
+    color: #2A2017;
+  }
+
+  p:first-of-type::first-letter {
+    font-size: 64px;
+    font-weight: 600;
+    float: left;
+    line-height: 0.78;
+    margin: 6px 10px 0 0;
+    color: #8B6914;
+  }
+
+  /* ── Section Break ── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 40px 0;
+    color: #C5A96A;
+    font-size: 13px;
+    letter-spacing: 0.3em;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #D9CEB4;
+  }
+
+  /* ── Pull Quote ── */
+  .pull-quote {
+    margin: 40px 0;
+    padding: 28px 32px;
+    border-left: 3px solid #8B6914;
+    background: #F5EDD8;
+    border-radius: 0 6px 6px 0;
+  }
+  .pull-quote p {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.75;
+    color: #4A350D;
+    margin-bottom: 0;
+    font-style: italic;
+  }
+  .pull-quote p::first-letter { all: unset; }
+
+  /* ── Image Areas ── */
+  .img-block {
+    margin: 40px 0;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .img-placeholder {
+    width: 100%;
+    height: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .img-placeholder-1 {
+    background: linear-gradient(135deg, #8B1A1A 0%, #C0392B 40%, #922B21 70%, #5D1A0F 100%);
+  }
+
+  .img-placeholder-2 {
+    background: linear-gradient(135deg, #5C4A1E 0%, #8B6914 40%, #A07830 70%, #3D2E0A 100%);
+  }
+
+  .img-placeholder-3 {
+    background: linear-gradient(135deg, #1A3A5C 0%, #2E6090 40%, #4A8AB5 70%, #0D2540 100%);
+  }
+
+  .img-icon {
+    font-size: 36px;
+    opacity: 0.7;
+  }
+
+  .img-caption {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 12px;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 0.1em;
+  }
+
+  .caption-text {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 12px;
+    color: #9A856A;
+    text-align: center;
+    margin-top: -28px;
+    margin-bottom: 36px;
+    font-weight: 300;
+    letter-spacing: 0.03em;
+  }
+
+  /* ── Highlight inline ── */
+  .hl {
+    background: linear-gradient(180deg, transparent 55%, #F5D78E 55%);
+    padding: 0 2px;
+  }
+
+  /* ── Closing ── */
+  .closing {
+    margin-top: 52px;
+    padding-top: 28px;
+    border-top: 1px solid #D9CEB4;
+  }
+
+  .closing-quote {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 15px;
+    font-weight: 300;
+    color: #5C4A1E;
+    font-style: italic;
+    line-height: 2.1;
+    text-align: center;
+  }
+
+  .closing-quote strong {
+    display: block;
+    font-size: 17px;
+    font-weight: 600;
+    color: #8B6914;
+    margin-bottom: 6px;
+    font-style: normal;
+  }
+
+  @media (max-width: 480px) {
+    h1 { font-size: 26px; }
+    .page { padding: 40px 20px 80px; }
+    p:first-of-type::first-letter { font-size: 52px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="header-label">신앙 칼럼</div>
+    <h1>3,000원짜리 밥상 앞에서</h1>
+    <div class="subtitle">은혜는 늘 거기 있었고, 내가 기억하지 못했을 뿐이다</div>
+  </div>
+
+  <p>지난 토요일, 교회에서 점심을 먹었다. 원로사모님과 권사님들, 자모 집사님들이 정성껏 차려주신 밥상이었다. 메인은 김치찌개였다. 돼지고기도, 별다른 기름기도 없이, 잘 익은 김치만으로 끓여낸 국물이었다. 그런데 그 단순함이 오히려 좋았다. 군더더기 없이 오직 김치 맛 하나로 만들어낸 깊은 국물이, 한 숟가락 뜰 때마다 혀에 익숙하고 편안하게 안겼다. 밥 한 공기를 천천히, 감사히 비웠다.</p>
+
+  <p>그런데 그 한 그릇을 앞에 두고 문득, 얼마 전에 먹었던 또 다른 김치찌개 한 그릇이 떠올랐다. 같은 김치찌개였지만, 전혀 다른 사정으로 찾아간 식당에서 먹은 것이었다.</p>
+
+  <div class="divider">✦</div>
+
+  <div class="img-block">
+    <div class="img-placeholder img-placeholder-1">
+      <div class="img-icon">🍲</div>
+      <div class="img-caption">뜨거운 뚝배기 김치찌개</div>
+    </div>
+  </div>
+  <div class="caption-text">단순하지만 깊은 맛, 한국인의 밥상</div>
+
+  <p>물가가 심상치 않다. 평범한 식당에서 밥 한 끼를 해결하려면 이제 만 원은 기본이고, 거스름돈 몇 장 받는 것도 어색한 시대가 됐다. 그러니 지갑 사정이 빠듯한 사람이라면 자연스레 '가성비'를 따지게 된다. 나 역시 그랬다.</p>
+
+  <p>언젠가부터 온라인에서 '거지맵'이라는 말이 잠시 화제가 됐다. 극도로 저렴한 가격에 한 끼를 해결할 수 있는 식당들을 지도에 표시해 공유하는 것인데, 그 지도에 우리 동네 식당 하나가 떠 있었다. <span class="hl">김치찌개 한 그릇에 단돈 3,000원.</span> 편의점 도시락이나 컵라면보다도 싼 가격이었다. 처음엔 '설마'하는 마음이 앞섰지만, 마음 한켠에 적어두고는 기회가 오면 가봐야겠다고 생각했다.</p>
+
+  <p>그 기회가 그 전 주에 찾아왔다. 문을 열고 들어서니 아담한 공간이었다. 동네 교회에서 운영하는 식당이었고, 성도들이 자원봉사로 나와 음식을 내어주는 구조였다. 벽에는 이 식당을 열게 된 이유가 성경 구절과 함께 또박또박 적혀 있었다. 팍팍한 세상에서 한 끼라도 따뜻하게 나누고, 그 밥상 너머로 복음을 전하겠다는 취지였다. 읽으면서 괜히 마음이 뜨거워졌다. '우리 교회도 언젠간 이런 걸 할 수 있을까' 하는 부러운 상상도 잠깐 스쳐 지나갔다.</p>
+
+  <p>메뉴는 딱 하나다. 김치찌개. 공기밥과 소소한 반찬 몇 가지, 거기에 계란프라이 하나. 그리고 김치찌개와 밥은 무한 리필. 이게 전부 3,000원이다.</p>
+
+  <div class="divider">✦</div>
+
+  <div class="img-block">
+    <div class="img-placeholder img-placeholder-2">
+      <div class="img-icon">🏠</div>
+      <div class="img-caption">이웃을 섬기는 작은 식당</div>
+    </div>
+  </div>
+  <div class="caption-text">사랑과 섬김으로 운영되는 교회 밥집</div>
+
+  <p>잠시 후 음식이 나왔다. 예상과 달랐다. 푸석한 김칫잎 몇 장이 둥둥 뜬 묽은 국물을 상상했건만, 실제로 앞에 놓인 것은 꽤 넉넉했다. 김치가 가득 들어차 있었고, 두꺼운 삼겹살 조각도 군데군데 박혀 있었다. 속으로 조금 놀랐다.</p>
+
+  <p>숟가락을 들어 국물을 한 모금 떠 마셨다.<br>
+  그리고 잠시 멈췄다.<br>
+  맛이 내 입맛과 맞지 않았다. 김치찌개인데 김치 맛이 거의 느껴지지 않았고, 낯선 단맛이 혀 위에서 맴돌았다. 조미료인지, 설탕인지 — 혼자 속으로 이리저리 따졌다.</p>
+
+  <div class="pull-quote">
+    <p>그 순간부터, 딱 하나만 남았다. '맛이 없다'는 것. 3,000원이라는 사실도, 지역 사회를 섬기겠다는 아름다운 취지도, 성경 구절이 빼곡히 적힌 저 벽도 — 전부 내 머릿속에서 조용히 밀려났다.</p>
+  </div>
+
+  <p>그래도 숟가락을 내려놓기가 왠지 찜찜했다. 음식이 눈앞에 있고, 사람들은 각자의 자리에서 밥을 먹고 있는데. 억지로 한 숟가락 더 떠 입에 넣었다. 씹는 것도 어쩐지 어색했다. 삼겹살 한 점을 젓가락으로 들었다가 도로 내려놓고, 다시 들었다. 밥을 조금 퍼 국물에 적셨다. 먹는 건지, 시간을 보내는 건지 알 수 없는 시간이 조금 흘렀다.</p>
+
+  <p>그렇게 멍하니 숟가락을 움직이다가, 문득 생각이 스쳤다. 평소에 교회에서 먹던 김치찌개가 얼마나 맛있었는지를. 누군가 정성 들여 끓여주셨던 그 밥상을 나는 별생각 없이, 그저 당연하게 받아먹어 왔다는 것을.</p>
+
+  <div class="divider">✦</div>
+
+  <p>익숙함은 참 무서운 것이다. 좋은 것이 늘 곁에 있으면 좋은 줄 모르고 산다. 개구리가 올챙이 시절을 기억하지 못하듯, 나는 어느새 아무것도 없던 시절의 간절함을, 하나하나 채워지던 그 감격을, 까맣게 잊고 살고 있었다. 은혜를 누리면서도 은혜인 줄 몰랐던 것이다. <span class="hl">그 익숙함이 감사를 완전히 지워버린 것이다.</span></p>
+
+  <p>성경은 어떠한 형편에서도 감사할 줄 알라고 말한다. 그것도 일부가 아닌, 모든 일에 — 범사에 감사하라고. 처음 그 말씀을 읽었을 때는 그저 좋은 말로만 들렸다. 하지만 이 자리에서, 맛도 잘 모르겠는 김치찌개를 억지로 넘기며 앉아 있는 이 순간, 그 말씀이 다르게 다가왔다. 감사는 조건이 갖춰져야 나오는 반응이 아니었다. 기억하는 사람에게서 흘러나오는 것이었다. 지금 내가 서 있는 이 자리가 어디에서 비롯됐는지를, 내가 무엇을 받아왔는지를 기억하는 것 — 그것이 감사의 뿌리다.</p>
+
+  <p>정신이 썩었구나, 싶었다. 좋은 음식을 받아먹으면서도 감사하지 못했고, 불편한 한 끼 앞에서는 금세 불평이 올라왔다. 하나님께 회개하는 기도가 나도 모르게 나왔다. 그렇게 회개하는 마음으로, 감사를 다시 붙잡으려는 마음으로 한 그릇을 끝까지 비웠다. 다 먹고 나자 옆에서 봉사하시던 분이 웃으며 말씀하셨다. 더 드시라고. 내 속도 모르고. 하지만 그 말이 참 따뜻하게 들렸다.</p>
+
+  <div class="img-block">
+    <div class="img-placeholder img-placeholder-3">
+      <div class="img-icon">🙏</div>
+      <div class="img-caption">감사와 회개의 자리</div>
+    </div>
+  </div>
+  <div class="caption-text">3,000원짜리 밥상이 가르쳐 준 것</div>
+
+  <p>계산을 하고 식당을 나오며 잠시 걸음을 멈췄다. 오늘 나는 3,000원짜리 밥 한 그릇 앞에서, 내 믿음의 민낯을 봤다. 늘 감사하다 고백하면서도 정작 감사하지 못했던 나를. 은혜를 매일 받으면서도 은혜인 줄 몰랐던 나를.</p>
+
+  <p>돌아보면, 과거의 내가 간절하게 바랐던 것들 중 많은 것이 이미 내 손 안에 있다. 그때는 없어서 힘들었던 것들이, 이제는 너무 당연해져 있다. 하나님은 그 사이 한 걸음씩 조용히 채워오셨는데, 나는 어느새 그 발자국들을 잊고 살았다. 지금이 그때보다 조금이라도 나아졌다면, 그것은 그냥 온 것이 아니다. 그래서 다짐한다. 기억하자. 어디에서 왔는지, 무엇을 받았는지. 그리고 감사하자. 오늘 주어진 이 자리를, 있는 그대로.</p>
+
+  <div class="closing">
+    <div class="closing-quote">
+      <strong>맛없는 밥 한 그릇이 가르쳐 준 것.</strong>
+      은혜는 늘 거기 있었고,<br>내가 기억하지 못했을 뿐이다.
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
